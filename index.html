@@ -113,6 +113,13 @@ button{border-radius:7px}dialog{border-radius:14px;box-shadow:0 16px 50px #1a1a2
 .cf.im{aspect-ratio:auto;background:#fff;color:var(--ink);padding:0 0 10px;gap:7px}.cf.im::before,.cf.im::after{display:none}.cf.im .ph0{display:block;width:100%;aspect-ratio:1.586;border-bottom:1px solid var(--line)}.cf.im .c1,.cf.im .c3{padding:0 12px}.cf.im .c1 b{font-size:13px}.cf.im .c1 em:not(.r){background:var(--grnbg)}.cf.im small{color:var(--mut)}
 #icv{display:block;width:100%;max-width:480px;margin:0 auto 8px;aspect-ratio:640/404;border-radius:14px;box-shadow:0 2px 10px #0003;touch-action:none}.ict{justify-content:center;align-items:center}.ict label{display:flex;align-items:center;gap:6px}.ict input{padding:0;border:0;flex:0 1 130px}
 @media screen and (max-width:760px){.cf.all{height:143px}}
+/* PANTONE 14-4812 TCX Aqua Splash = #85CED1 เป็นสีพื้น ตัวหนังสือใช้โทนเข้มเพราะตัวขาวบนสีนี้อ่านไม่ออก */
+[data-theme=aqua]{--main:#17727a;--deep:#0b454b;--soft:#d9f0f1;--bg:#f2fafa;--line:#cbe5e7;--grp:#e8f6f6;--pale:#f6fcfc;--edge:#9cc9cd;--acc:#f2836b}
+[data-theme=aqua] :is(header,button.p,.seg [aria-pressed=true]){background:#85ced1;color:#0b3a40}[data-theme=aqua] :is(button.p,.seg [aria-pressed=true]){border-color:#62b7bb}[data-theme=aqua] button.p:hover{background:#6fc2c6}
+[data-theme=aqua] :is(nav button,#who,#pal,#prn){color:#0b3a40}[data-theme=aqua] :is(#who,#pal,#prn){border-color:#0b3a4080}[data-theme=aqua] nav button.on{color:#0b454b}
+[data-theme=aqua] #login{border-top-color:#85ced1}[data-theme=aqua] .pg1 i{background:#4fb0b5}[data-theme=aqua] .pg1.near i{background:#e39a1b}[data-theme=aqua] .pg1.full i{background:#2c9a5b}
+[data-theme=aqua] .nc .cb i{background:linear-gradient(to top,#85ced1,#b9e3e5)}[data-theme=aqua] .nc .cb :is(.now,button:hover,button:focus-visible) i{background:linear-gradient(to top,#0b454b,#2b949b)}[data-theme=aqua] #paper.ink .cb i{background:#777}
+.th{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
 </style></head><body>
 <div id="login" hidden><h1>ผ่อนชำระ</h1><form id="lf"><label>อีเมล<input name="email" type="email" autocomplete="username" required></label><label>รหัสผ่าน<input name="pw" type="password" autocomplete="current-password" required></label><button class="p">เข้าสู่ระบบ</button><div class="err" role="alert"></div></form></div>
 <div id="app" hidden><header><div class="bar"><h1>ผ่อนชำระ</h1><nav><button data-v="home">หน้าแรก</button><button data-v="list">รายการผ่อน</button><button data-v="bills">บิลบัตร</button><button data-v="cards">บัตร</button><button data-v="charges">ค่าใช้จ่าย</button><button data-v="room">ค่าห้อง</button><button data-v="data">สำรอง</button></nav><button id="prn">พิมพ์</button><button id="pal">เปลี่ยนสี</button><button id="who" hidden>ออกจากระบบ</button></div></header><div class="demo" id="demo" hidden>โหมดทดลอง: ข้อมูลอยู่ในเครื่องนี้เท่านั้น ยังไม่ได้เชื่อม Supabase</div><main id="main"></main></div>
@@ -331,7 +338,7 @@ skin=c=>{const n=c.name||"",b=c.bank||"",sc=/ไทยพาณิชย์|card
 grad=c=>{const k=skin(c),h=[...(c.name||"")].reduce((a,x)=>a+x.charCodeAt(0),0)%4;return`linear-gradient(${[120,145,165,100][h]}deg,${k[1]},${k[2]})`},
 dot=c=>`<span class="mc${skin(c)[3]?" dk":""}${IM.has(c.id)?" hi im_"+c.id:""}" title="${esc(c.bank)}" style="background:${grad(c)}"></span>`,
 net=c=>{const t=(c.type||"")+" "+(c.name||"");return/paylater/i.test(t)?"PayLater":/เงินสด/.test(t)?"บัตรเงินสด":/visa/i.test(t)?"VISA":/master/i.test(t)?"Mastercard":/jcb/i.test(t)?"JCB":""},cTag=c=>dot(c)+esc(cName(c));
-const TH=[["plum","ม่วง","#4a3f8f","#f2a93b"],["teal","เขียวทะเล","#0f6b6b","#f28c5a"],["rose","ชมพู","#a8325e","#f5b04c"],["blue","น้ำเงิน","#1f5fa8","#ffb52e"]];
+const TH=[["plum","ม่วง","#4a3f8f","#f2a93b"],["teal","เขียวทะเล","#0f6b6b","#f28c5a"],["rose","ชมพู","#a8325e","#f5b04c"],["blue","น้ำเงิน","#1f5fa8","#ffb52e"],["aqua","Aqua Splash","#85ced1","#f2836b"]];
 function themeDlg(){const c=document.documentElement.dataset.theme||"plum";open_(head("เปลี่ยนสี")+`<div class="db"><div class="th">${TH.map(([k,n,a,b])=>`<button data-th="${k}" aria-pressed="${k==c}"><i style="background:${a};border-color:${b}"></i>${n}</button>`).join("")}</div><p class="hint">จำไว้เฉพาะเครื่องนี้ แต่ละเครื่องเลือกคนละสีได้</p></div>`)}
 function setTheme(k){document.documentElement.dataset.theme=k;try{localStorage.setItem("pay-theme",k)}catch(e){}themeDlg()}
 /* สีแถบสรุปตามความหมายของช่อง */
